@@ -31,7 +31,7 @@ GIT_BRANCH    = "main"
 GIT_REMOTE    = "origin"
 
 OLLAMA_URL    = "http://localhost:11434"              # 다른 머신이면 http://100.71.158.37:11434
-OLLAMA_MODEL  = "gpt-oss:120b"                         # `ollama list` 로 정확한 태그 확인
+OLLAMA_MODEL  = "qwen4-ko:latest"                         # 2026-12-25 gpt-oss:120b 대신 상주 모델 사용(메모리 64GB 절약)
 OLLAMA_ENABLE = True                                   # False 면 요약 생략(제목+링크만)
 
 MAX_ITEMS         = 8      # 하루 최대 게시 항목 수
@@ -253,6 +253,7 @@ def summarize(item):
         "model": OLLAMA_MODEL,
         "prompt": prompt,
         "stream": False,
+        "think": False,                       # qwen4 추론 출력 끄기
         "options": {"temperature": 0.3},
     }).encode()
     try:
